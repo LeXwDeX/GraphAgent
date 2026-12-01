@@ -4,9 +4,9 @@
 # Purpose : Measure and build the native Nix dependency hash and CLI package
 #           on the two platforms the Azure pipeline cannot route:
 #           aarch64-linux and x86_64-darwin (#1095)
-# Trigger : PRs to main touching Nix inputs (the same path list as
-#           .azure-pipelines/nix-verify.yml), manual run (optionally measuring
-#           and applying the native hash in the runner for review)
+# Trigger : Manual run only (optionally measuring and applying the native
+#           hash in the runner for review). Run it on the branch when a change
+#           touches Nix inputs, together with .azure-pipelines/nix-verify.yml
 # Runners : GitHub-hosted standard runners, free for public repositories:
 #           ubuntu-24.04-arm (aarch64-linux), macos-26-intel (x86_64-darwin).
 #           The Nix system is derived from the runner and must equal the one
@@ -21,19 +21,6 @@
 name: Nix verification (extra platforms)
 
 on:
-  pull_request:
-    branches:
-      - main
-    paths:
-      - flake.nix
-      - flake.lock
-      - nix/**
-      - package.json
-      - bun.lock
-      - .node-version
-      - config_assistant/go.mod
-      - .azure-pipelines/nix-verify.yml
-      - .github/workflows/nix-extra-platforms.yml
   workflow_dispatch:
     inputs:
       regenerate_hashes:
