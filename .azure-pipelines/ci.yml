@@ -3,7 +3,8 @@
 # ----------------------------------------------------------------------------
 # Purpose : Private-host scan, session function-length ratchet, lint, typecheck,
 #           DAG core gate, unit/HttpAPI/generated-code tests on Linux
-# Trigger : Push to `main`, PRs targeting `main`, manual run
+# Trigger : Push to `main`, manual run. PRs do not start it; queue a manual
+#           run on the PR branch when a PR needs hosted evidence
 # Jobs    : Typecheck               — private-host scan, its unit test,
 #                                     session function-length ratchet, lint,
 #                                     typecheck, database baseline, DAG core
@@ -16,8 +17,8 @@
 #           Unit Tests (linux)      — aggregate; succeeds only when every
 #                                     unit job succeeded
 # Gate    : Typecheck and Unit Tests (linux) are the merge
-#           gates. Every PR and every main push runs the full suite; there is
-#           no result reuse. Fork PRs build only after a member comments.
+#           gates. Every main push and every manual run runs the full suite;
+#           there is no result reuse.
 # Agents  : Azure DevOps "GitHub-hosted Agents" pool, billed per minute with
 #           no reserved parallel jobs: ubuntu-24.04-8-core (8 vCPU, 32 GB).
 # Release : GitHub Actions release-fork.yml; .azure-pipelines/release.yml is
@@ -32,12 +33,7 @@ trigger:
     include:
       - main
 
-pr:
-  autoCancel: true
-  drafts: true
-  branches:
-    include:
-      - main
+pr: none
 
 parameters:
   - name: shards
